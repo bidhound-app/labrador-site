@@ -48,7 +48,7 @@ jobs:
         env:
           PATH_PREFIX: ${{ steps.base.outputs.prefix }}
           SITE_URL: ${{ steps.base.outputs.url }}
-        run: npm run build && touch _site/.nojekyll
+        run: npm run build && touch _site/.nojekyll && if [ -f CNAME ]; then cp CNAME _site/CNAME; fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
