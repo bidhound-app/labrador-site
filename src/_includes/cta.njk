@@ -1,0 +1,12 @@
+{% from "macros.njk" import pic %}
+<section class="cta" aria-labelledby="cta-heading">
+  <div class="media" aria-hidden="true">
+    {{ pic("cta-rocket", "", [800, 1400, 2000], "100vw", 3000, 2000, "", false) }}
+    <div class="scrim scrim-cta"></div>
+  </div>
+  <div class="cta-copy">
+    <p class="eyebrow center">Work With Labrador</p>
+    <h2 id="cta-heading">Let’s build technology that works the way your business does.</h2>
+    <a class="btn-primary" href="mailto:{{ site.email }}" data-open-project>Start a project</a>
+  </div>
+</section>

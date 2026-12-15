@@ -1,0 +1,15 @@
+{% macro pic(name, alt, widths, sizes, w, h, cls, eager) %}
+<picture>
+  <source type="image/webp" srcset="{% for n in widths %}{{ ("/assets/images/" ~ name ~ "-" ~ n ~ ".webp") | url }} {{ n }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}">
+  <img
+    src="{{ ("/assets/images/" ~ name ~ "-" ~ widths[0] ~ ".jpg") | url }}"
+    srcset="{% for n in widths %}{{ ("/assets/images/" ~ name ~ "-" ~ n ~ ".jpg") | url }} {{ n }}w{% if not loop.last %}, {% endif %}{% endfor %}"
+    sizes="{{ sizes }}"
+    alt="{{ alt }}"
+    width="{{ w }}"
+    height="{{ h }}"
+    {% if cls %}class="{{ cls }}"{% endif %}
+    {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+    decoding="async">
+</picture>
+{% endmacro %}

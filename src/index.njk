@@ -1,0 +1,137 @@
+---
+layout: base.njk
+title: Labrador | Software and IT for growing businesses
+description: Managed IT, custom software, pre-built products, and consulting from one team.
+pageId: home
+cta: true
+permalink: /
+---
+{% from "macros.njk" import pic %}
+
+<section class="hero js-hero" data-parallax>
+  <div class="media" aria-hidden="true">
+    {{ pic("home-hero", "", [800, 1280, 2000], "100vw", 4080, 3056, "parallax", true) }}
+    <div class="scrim scrim-hero"></div>
+  </div>
+  <div class="hero-copy">
+    <p class="hero-kicker">
+      <span class="sr-only">We design, plan, build, develop, and consult.</span>
+      <span class="cycler" aria-hidden="true">
+        <span>We</span>
+        <span class="cycler-slot"><span class="cycler-word">Design</span></span>
+      </span>
+      <button class="cycler-pause" type="button" aria-pressed="false">
+        <span class="sr-only">Pause changing words</span>
+        <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.5h2.4v9H2zM7.6 1.5H10v9H7.6z" fill="currentColor"/></svg>
+        <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l8 4.5-8 4.5z" fill="currentColor"/></svg>
+      </button>
+    </p>
+    <h1 class="hero-title">Software designed to inspire and engineered to scale.</h1>
+  </div>
+</section>
+
+<section class="services" aria-labelledby="services-heading">
+  <div class="wrap">
+    <header class="section-intro">
+      <p class="eyebrow center">What We Do</p>
+      <h2 id="services-heading" class="measure">We help turn your ideas into software that is simple, refined, and tailored to your business.</h2>
+    </header>
+    <hr class="rule">
+    <div class="services-grid">
+      <div class="svc-col">
+        {% for service in site.services %}
+          {% if loop.index0 < 2 %}
+            {% if loop.index0 == 1 %}<div class="svc-rule" aria-hidden="true"></div>{% endif %}
+            <article class="svc{% if service.tag == 'We Build' %} is-active{% endif %}" data-tag="{{ service.tag }}">
+              <h3>{{ service.title }}</h3>
+              <p>{{ service.body }}</p>
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <figure class="svc-figure">
+        {{ pic("home-services", "A person working at a laptop in an office.", [640, 1000], "(min-width: 810px) 340px, 100vw", 5418, 3612, "fill", false) }}
+        <p class="svc-tag" id="service-tag">We Build</p>
+      </figure>
+      <div class="svc-col svc-col-right">
+        {% for service in site.services %}
+          {% if loop.index0 >= 2 %}
+            {% if loop.index0 == 3 %}<div class="svc-rule" aria-hidden="true"></div>{% endif %}
+            <article class="svc" data-tag="{{ service.tag }}">
+              <h3>{{ service.title }}</h3>
+              <p>{{ service.body }}</p>
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" aria-label="From the co-founder">
+  <div class="media" aria-hidden="true">
+    {{ pic("home-moon", "", [1280, 2000], "100vw", 4000, 3000, "", false) }}
+    <div class="scrim scrim-quote"></div>
+  </div>
+  <div class="quote-copy">
+    <figure>
+      <blockquote>
+        <p class="quote-text">“Enterprise software builds for the masses, but this one-size-fits-all approach hurts businesses that have unique tech needs. Labrador challenges the status quo and builds for how our clients actually work.”</p>
+      </blockquote>
+      <figcaption>Ryan Martins, Co-Founder</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="testimonials" aria-labelledby="testimonials-heading">
+  <div class="wrap">
+    <p class="eyebrow">Client Testimonials</p>
+    <hr class="rule">
+    <div class="testimonial-grid">
+      <h2 id="testimonials-heading">Hear directly from clients we’ve worked with.</h2>
+      <blockquote>
+        <p class="testimonial-quote">"Since working with Labrador, finding and managing bid opportunities has become dramatically faster and more organized, and we're winning work we would have missed before. It's saved us a tremendous amount of time and truly helped take our business to the next level."</p>
+        <footer>Sergio Rapp – New York Roofers</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <p class="eyebrow">Frequently Asked Questions</p>
+    <hr class="rule">
+    <div class="faq-grid">
+      <div>
+        <h2 id="faq-heading">If you have more questions, email us at <a href="mailto:{{ site.email }}">{{ site.email }}</a> and we’ll be happy to help.</h2>
+        <figure class="faq-photo">
+          {{ pic("home-faq", "Long-exposure light trails on a highway at night.", [800, 1400], "(min-width: 900px) 50vw, 100vw", 5860, 3906, "", false) }}
+        </figure>
+      </div>
+      <div class="faq-list">
+        {% set faqs = [
+          ["What does Labrador do?", "We provide managed IT and helpdesk support, custom software, pre-built products, and technology consulting. Each engagement is approached with a focus on clarity and long-term reliability."],
+          ["How do we get started?", "It usually begins with a conversation about your goals, systems, and timeline. From there we recommend the right approach and next steps."],
+          ["How long does a project take?", "It depends on scope and complexity. Support and consulting can begin quickly, while custom software is scoped and scheduled once we understand the work."],
+          ["Can you work with our existing systems?", "Yes. We build around the tools you already use and improve them where it makes sense, rather than starting over."],
+          ["Do you provide ongoing support?", "Yes. We stay involved after launch with support, monitoring, and improvements so the work continues to perform as intended."]
+        ] %}
+        {% for item in faqs %}
+        <div class="faq-item">
+          <h3>
+            <button class="faq-trigger" type="button" id="faq-btn-{{ loop.index }}" aria-expanded="false" aria-controls="faq-panel-{{ loop.index }}">
+              <span>{{ item[0] }}</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-panel" id="faq-panel-{{ loop.index }}" role="region" aria-labelledby="faq-btn-{{ loop.index }}" inert>
+            <div class="faq-panel-inner">
+              <p>{{ item[1] }}</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
