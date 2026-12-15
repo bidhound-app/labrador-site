@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"{% if pageId == "home" %} data-home="1"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var home = document.documentElement.getAttribute("data-home") === "1";
+      var reduce = false;
+      var seen = false;
+      try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+      try { seen = sessionStorage.getItem("labrador-intro") === "1"; } catch (e) {}
+      if (!home || reduce || seen) document.documentElement.classList.add("intro-skip");
+    })();
+  </script>
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}/assets/images/home-hero-1280.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="{{ '/assets/favicon/favicon-dark-32.png' | url }}" type="image/png" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="{{ '/assets/favicon/favicon-light-32.png' | url }}" type="image/png" media="(prefers-color-scheme: light)">
+  <link rel="apple-touch-icon" href="{{ '/assets/favicon/apple-touch-icon.png' | url }}">
+  <link rel="preload" href="{{ '/assets/fonts/InterDisplay-600.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/InterDisplay-500.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  {% if pageId == "home" %}
+  <link rel="preload" as="image" href="{{ '/assets/images/home-hero-1280.webp' | url }}" type="image/webp" fetchpriority="high">
+  {% endif %}
+  <link rel="stylesheet" href="{{ '/css/site.css' | url }}">
+</head>
+<body>
+  {% if pageId == "home" %}
+  <div class="preloader" aria-hidden="true">
+    <p class="preloader-word"><span>L</span><span>a</span><span>b</span><span>r</span><span>a</span><span>d</span><span>o</span><span>r</span></p>
+  </div>
+  {% endif %}
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav-logo" href="{{ '/' | url }}">
+      {# TODO-RYAN: replace with an SVG wordmark if one exists. This PNG is the extracted Labrador logo. #}
+      <img src="{{ '/assets/logo/labrador-logo-wordmark.png' | url }}" width="118" height="28" alt="Labrador">
+    </a>
+    <p class="scroll-progress" aria-hidden="true"><span id="scroll-progress">0</span>%</p>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-label">Menu</span>
+    </button>
+  </header>
+
+  <div id="site-menu" class="menu" role="dialog" aria-label="Menu" aria-hidden="true" inert>
+    <div class="menu-bottom">
+      <div class="menu-links">
+        <ul>
+          {% for item in site.nav %}
+          <li>
+            <a href="{{ item.href | url }}"{% if page.url == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+        <a href="mailto:{{ site.email }}" data-open-project>Get Started</a>
+      </div>
+      <div class="menu-meta">
+        <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="content">
+    {{ content | safe }}
+    {% if cta %}{% include "cta.njk" %}{% endif %}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a href="{{ '/' | url }}">
+          <img class="footer-logo" src="{{ '/assets/logo/labrador-logo-wordmark.png' | url }}" width="100" height="24" alt="Labrador">
+        </a>
+        <p class="footer-tag">Occasional notes on software, IT, and security from the Labrador team.</p>
+        {# TODO-RYAN: the tagline promises notes, and Journal is not published yet. #}
+        <form id="newsletter-form" method="post" action="{% if site.formPending %}#{% else %}{{ site.formEndpoint }}{% endif %}" novalidate>
+          <label class="sr-only" for="news-email">Email address</label>
+          <div class="news-shell">
+            <input id="news-email" name="email" type="email" autocomplete="email" required placeholder="Enter Your Email" aria-describedby="news-email-error">
+            <button type="submit">Subscribe</button>
+          </div>
+          <p id="news-email-error" class="field-error" hidden>Enter a valid email address.</p>
+          <p class="form-status" role="status" tabindex="-1" hidden></p>
+          <div class="hp" aria-hidden="true">
+            <label for="news-website">Website</label>
+            <input class="hp-input" id="news-website" type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="form-name" value="newsletter">
+          <input type="hidden" name="_subject" value="Labrador newsletter">
+          {% if site.formPending %}
+          <p class="pending-note">Newsletter signup isn’t connected yet.</p>
+          {% else %}
+          <p class="privacy">Occasional notes only. Unsubscribe any time.</p>
+          {% endif %}
+        </form>
+      </div>
+      <div>
+        <p class="footer-title">Navigation</p>
+        <ul class="footer-links">
+          {% for item in site.nav %}
+          <li><a class="plus-link" href="{{ item.href | url }}">{{ item.label }} <span class="plus" aria-hidden="true">+</span></a></li>
+          {% endfor %}
+          <li><a class="plus-link" href="mailto:{{ site.email }}" data-open-project>Start a project <span class="plus" aria-hidden="true">+</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Social Media</p>
+        <ul class="footer-links">
+          <li><a class="plus-link" href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn <span class="plus" aria-hidden="true">+</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <p class="footer-title">Contact Information</p>
+        {# TODO-RYAN: address is the published city line only. No street, and the template phone number is omitted. #}
+        <p>{{ site.address }}</p>
+        <p><a class="plus-link" href="mailto:{{ site.email }}">{{ site.email }} <span class="plus" aria-hidden="true">+</span></a></p>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="copyright">© {{ site.year }} Labrador. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a class="fab" id="get-started" href="mailto:{{ site.email }}" data-open-project inert aria-hidden="true">
+    <span class="sr-only">Get Started</span>
+    <span class="fab-roll" aria-hidden="true">
+      <span>Get Started</span>
+      <span>Get Started</span>
+    </span>
+    <span class="fab-plus" aria-hidden="true">+</span>
+  </a>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top" inert>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <dialog class="modal" id="project-dialog" aria-labelledby="project-title">
+    <div class="modal-card">
+      <div class="modal-photo">
+        <img src="{{ '/assets/images/cta-rocket-800.webp' | url }}" width="800" height="533" alt="A rocket launching over the coast at dusk.">
+      </div>
+      <div>
+        <div class="modal-head">
+          <h2 class="modal-title" id="project-title" tabindex="-1">Start Your Project</h2>
+          <button class="icon-btn" type="button" data-close-modal aria-label="Close">
+            <span aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+          </button>
+        </div>
+        {% if site.bookCallUrl %}
+        <a class="btn-book" href="{{ site.bookCallUrl }}" target="_blank" rel="noopener noreferrer">
+          Book a Call with Us
+          <img src="{{ '/assets/icons/phone-call.svg' | url }}" alt="" width="18" height="18">
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+        {% else %}
+        {# TODO-RYAN: bookCallUrl in src/_data/site.js is empty. Set a Cal.com or Calendly link. #}
+        <a class="btn-book" href="mailto:{{ site.email }}" aria-describedby="book-note">
+          Book a Call with Us
+          <img src="{{ '/assets/icons/phone-call.svg' | url }}" alt="" width="18" height="18">
+        </a>
+        <p class="pending-note" id="book-note">Booking isn’t set up yet. Email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+        {% endif %}
+        <p class="or" aria-hidden="true"><span>Or</span></p>
+        <p class="form-intro">Tell us about your project and we'll reach out.</p>
+        <form id="project-form" class="project-form" method="post" action="{% if site.formPending %}#{% else %}{{ site.formEndpoint }}{% endif %}" novalidate>
+          {# Field names are email, service, and message. The old Framer form mislabeled the select as Location and the message as Email. #}
+          <div class="field">
+            <label for="project-email">Email Address*</label>
+            <input id="project-email" name="email" type="email" autocomplete="email" required placeholder="Enter Your Email Address" aria-describedby="project-email-error">
+            <p id="project-email-error" class="field-error" hidden>Enter a valid email address.</p>
+          </div>
+          <div class="field">
+            <label for="project-service">Service Type*</label>
+            <select id="project-service" name="service" required aria-describedby="project-service-error">
+              <option value="" selected disabled>Select a Service Option</option>
+              {% for service in site.services %}
+              <option value="{{ service.title }}">{{ service.title }}</option>
+              {% endfor %}
+            </select>
+            <p id="project-service-error" class="field-error" hidden>Select a service.</p>
+          </div>
+          <div class="field">
+            <label for="project-message">Message</label>
+            <textarea id="project-message" name="message" placeholder="Tell us more about your project..."></textarea>
+          </div>
+          <p class="privacy">We’ll only use your email to reply to this request.</p>
+          {% if site.formPending %}
+          <p class="pending-note">Form delivery isn’t connected yet.</p>
+          {% endif %}
+          <button class="btn-send" type="submit">Send</button>
+          <p class="form-status" role="status" tabindex="-1" hidden></p>
+          <div class="hp" aria-hidden="true">
+            <label for="project-website">Website</label>
+            <input class="hp-input" id="project-website" type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="form-name" value="project">
+          <input type="hidden" name="_subject" value="Labrador project inquiry">
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="site-config">{{ {"formEndpoint": site.formEndpoint, "formPending": site.formPending, "bookCallUrl": site.bookCallUrl, "email": site.email} | json | safe }}</script>
+  <script src="{{ '/js/site.js' | url }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "labrador-site",
+  "private": true,
+  "description": "Labrador marketing site, built as a static site for GitHub Pages.",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2"
+  }
+}

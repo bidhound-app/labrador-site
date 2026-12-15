@@ -1,0 +1,108 @@
+---
+layout: base.njk
+title: About | Labrador
+description: Labrador brings together BidHound and Fossil Technologies to build and support the technology small and mid-sized businesses rely on.
+pageId: studio
+cta: true
+permalink: /studio/
+---
+{% from "macros.njk" import pic %}
+
+<section class="hero js-hero" data-parallax>
+  {# TODO-RYAN: replace this stock photo of an architecture team. It is not Labrador. #}
+  <div class="media" aria-hidden="true">
+    {{ pic("studio-hero", "", [800, 1280, 2000], "100vw", 4000, 2667, "parallax", true) }}
+    <div class="scrim scrim-studio"></div>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow center">About Labrador</p>
+    <h1 class="hero-title">We build technology that reflects how you work.</h1>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <div class="about-block">
+      <h2 class="eyebrow">Who We Are</h2>
+      <p class="statement-lg">Labrador is a technology company founded by Ryan Martins and Alex Mahoney. We bring together BidHound, our AI-powered bidding software, and Fossil Technologies, our managed IT practice, alongside custom software and consulting. Our work is rooted in a consistent approach: careful planning, attention to detail, and a deep understanding of how businesses operate.</p>
+    </div>
+    <div class="about-block align-end">
+      <h2 class="eyebrow">Our Philosophy</h2>
+      <p class="statement-md">We believe technology should be simple, dependable, and shaped around the people using it. Our work is driven by an understanding of how teams actually work, so the systems we build and support feel natural, purposeful, and refined.</p>
+    </div>
+    <div class="about-block">
+      <h2 class="eyebrow">Our Mission</h2>
+      <p class="statement-md">Our mission is to give small and mid-sized businesses technology that fits them. We focus on thoughtful, well-crafted solutions that balance function, clarity, and security, while staying true to each client’s goals.</p>
+    </div>
+    <div class="about-block align-end">
+      <h2 class="eyebrow">Our Vision</h2>
+      <p class="statement-md">Our vision is to build technology that stands the test of time: software and systems that stay relevant, dependable, and useful for years to come. We aim to deliver solutions that meet today’s needs and keep adding value over time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process" aria-labelledby="process-heading">
+  {# TODO-RYAN: hallway photo is template stock. Replace it, or the section can sit on flat charcoal. #}
+  <div class="process-bg" aria-hidden="true">
+    {{ pic("studio-hallway", "", [1000, 1600], "100vw", 1200, 800, "", false) }}
+  </div>
+  <div class="wrap">
+    <h2 id="process-heading">Our Process</h2>
+    <div class="process-grid">
+      <article class="process-card">
+        <p class="step-label">Step 01</p>
+        <div>
+          <h3>Discovery and Consultation</h3>
+          <p>We begin by understanding your goals, systems, and requirements to define a focused direction.</p>
+        </div>
+      </article>
+      <article class="process-card is-light">
+        <p class="step-label">Step 02</p>
+        <div>
+          <h3>Concept and Design</h3>
+          <p>We shape thoughtful solutions that translate your ideas into tools that balance form and function.</p>
+        </div>
+      </article>
+      <article class="process-card">
+        <p class="step-label">Step 03</p>
+        <div>
+          <h3>Planning and Development</h3>
+          <p>We refine the design and plan the work in detail so the project is well coordinated and ready to build.</p>
+        </div>
+      </article>
+      <article class="process-card">
+        <p class="step-label">Step 04</p>
+        <div>
+          <h3>Delivery and Support</h3>
+          <p>We deliver the work with care and stay involved afterward so it keeps performing as intended.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="team" aria-labelledby="team-heading">
+  <div class="wrap">
+    <p class="eyebrow">Our Team</p>
+    <hr class="rule">
+    <div class="team-layout">
+      <div>
+        <h2 id="team-heading">The People Behind Labrador.</h2>
+        {# TODO-RYAN: replace the monograms with photographs of Ryan Martins and Alex Mahoney. Do not use stock portraits. #}
+        <p class="pending-note">Portraits of Ryan and Alex are on the way.</p>
+      </div>
+      <div class="team-cards">
+        <article class="person">
+          <div class="portrait" aria-hidden="true"><span>RM</span></div>
+          <h3>Ryan Martins</h3>
+          <p class="role">Co-Founder</p>
+        </article>
+        <article class="person">
+          <div class="portrait" aria-hidden="true"><span>AM</span></div>
+          <h3>Alex Mahoney</h3>
+          <p class="role">Co-Founder</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
