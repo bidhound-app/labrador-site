@@ -81,3 +81,4 @@ These are marked `TODO-RYAN` in the source:
 ## Fonts
 
 Inter and IBM Plex Mono are self-hosted and licensed under the SIL Open Font License 1.1. See `src/assets/fonts/`.
+
