@@ -381,8 +381,7 @@ h2.eyebrow {
   background: linear-gradient(to top, rgba(10, 10, 10, 0.78) 0%, rgba(10, 10, 10, 0.38) 34%, rgba(10, 10, 10, 0.32) 100%);
 }
 .scrim-quote {
-  background:
-    linear-gradient(90deg, rgba(10, 10, 10, 0.62) 0%, rgba(10, 10, 10, 0.42) 38%, rgba(10, 10, 10, 0.18) 62%, rgba(10, 10, 10, 0.28) 100%);
+  background: linear-gradient(90deg, rgba(10, 10, 10, 0.35) 0%, rgba(10, 10, 10, 0.2) 55%, rgba(10, 10, 10, 0.12) 100%);
 }
 .quote .media img { object-position: 68% center; }
 .scrim-cta {
@@ -562,12 +561,26 @@ h2.eyebrow {
   z-index: 1;
   width: min(550px, 100%);
 }
+/* Darkens only the quote column. The moon stays visible around it. */
+.quote-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -55% -38% -48% -42%;
+  background: radial-gradient(
+    ellipse at 46% 48%,
+    rgba(10, 10, 10, 0.9) 0%,
+    rgba(10, 10, 10, 0.84) 46%,
+    rgba(10, 10, 10, 0.42) 68%,
+    rgba(10, 10, 10, 0) 80%
+  );
+  pointer-events: none;
+}
 .quote-text {
   font-weight: 500;
   font-size: 25px;
   line-height: 1.4;
   letter-spacing: -0.03em;
-  text-shadow: 0 1px 16px rgba(10, 10, 10, 0.85);
 }
 @media (min-width: 810px) {
   .quote-text { font-size: 28px; line-height: 1.3; }
@@ -582,7 +595,6 @@ h2.eyebrow {
   line-height: 1.6;
   letter-spacing: -0.01em;
   color: var(--gray-200);
-  text-shadow: 0 1px 12px rgba(10, 10, 10, 0.9);
 }
 
 /* Testimonials */
