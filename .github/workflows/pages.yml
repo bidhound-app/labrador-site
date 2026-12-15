@@ -30,6 +30,8 @@ jobs:
       - name: Install
         run: npm ci
 
+      # Flip: a CNAME file means a custom domain at the site root.
+      # Delete CNAME to go back to https://bidhound-app.github.io/labrador-site/
       - name: Choose the site base path
         id: base
         run: |
@@ -46,7 +48,7 @@ jobs:
         env:
           PATH_PREFIX: ${{ steps.base.outputs.prefix }}
           SITE_URL: ${{ steps.base.outputs.url }}
-        run: npm run build && touch _site/.nojekyll
+        run: npm run build && touch _site/.nojekyll && if [ -f CNAME ]; then cp CNAME _site/CNAME; fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
