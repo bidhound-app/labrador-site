@@ -41,18 +41,22 @@ The first deployment can take a minute. The Actions tab shows the run.
 
 ## A custom domain on Porkbun
 
-When you have the domain:
+The prepared domain is `labrador.inc`. The `CNAME` file is what turns it on. While that file is absent, the site stays at https://bidhound-app.github.io/labrador-site/ with asset paths under `/labrador-site/`. When `CNAME` is on `main` and Pages deploys it, GitHub serves `https://labrador.inc` and the workflow builds with a base path of `/`.
 
-1. Copy `CNAME.example` to `CNAME` (no extension) and replace `www.example.com` with the host you want, for example `www.labrador.example`. Commit it. The workflow sees `CNAME` and switches asset paths to the domain root, which is what GitHub Pages does once a custom domain is set.
-2. In the Porkbun DNS panel for the domain, add:
-   - An **ALIAS** record on the apex (`@`) pointing at `bidhound-app.github.io`, if the site should answer on the bare domain.
-   - A **CNAME** record on `www` pointing at `bidhound-app.github.io`.
-   - If Porkbun cannot ALIAS the apex, use these A records instead, all on `@`:
-     - `185.199.108.153`
-     - `185.199.109.153`
-     - `185.199.110.153`
-     - `185.199.111.153`
-3. In **Settings → Pages → Custom domain**, enter the same host that is in `CNAME`. After DNS propagates, turn on **Enforce HTTPS**.
+Do not add `CNAME` until Porkbun is already pointing at GitHub. GitHub will redirect the github.io address to the custom domain as soon as the file is deployed, and a domain with no DNS will take the site offline.
+
+To attach it, point Porkbun at GitHub first, then merge the pull request that adds `CNAME` (or commit the file yourself):
+
+1. Apex (`@`): an **ALIAS** record to `bidhound-app.github.io`. If Porkbun cannot ALIAS the apex, use these **A** records on `@` instead:
+   - `185.199.108.153`
+   - `185.199.109.153`
+   - `185.199.110.153`
+   - `185.199.111.153`
+2. `www`, if you want it: a **CNAME** record to `bidhound-app.github.io`.
+3. Merge the `CNAME` change. The file contains only `labrador.inc`. The workflow reads it and sets the base path to `/`.
+4. In **Settings → Pages → Custom domain**, confirm `labrador.inc`. After DNS propagates, turn on **Enforce HTTPS**.
+
+To go back to the github.io address, delete `CNAME` and push to `main`. The next deploy uses `/labrador-site/` again.
 
 GitHub’s own notes on this are at https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site.
 
